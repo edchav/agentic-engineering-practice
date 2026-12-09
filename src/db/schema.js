@@ -1,3 +1,8 @@
+/**
+ * @description Creates the users, projects, tasks, comments, tags and task_tags tables if they do not already exist.
+ * @param {import('better-sqlite3').Database} db - The database connection to create the tables on.
+ * @returns {void} Nothing.
+ */
 function createSchema(db) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
