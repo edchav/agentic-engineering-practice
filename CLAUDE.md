@@ -126,3 +126,9 @@ These are pinned by tests. Changing one is a behaviour change, not a cleanup:
 Test files are named `tests/<resource>.test.js`; Jest's `testMatch` only picks up `tests/*.test.js`, so any other name silently won't run.
 
 Each test file sets `process.env.NODE_ENV = 'test'` **before** requiring the app, so the connection opens `:memory:`. It then calls `createSchema(db)` from `src/db/schema.js` in `beforeAll` and deletes all rows in `beforeEach`, child tables first to satisfy foreign keys. Tests seed rows by writing to `db` directly as well as through the API. Authenticated deletes send `x-api-key: dev-key`.
+
+## Verification
+
+After completing any significant change, run `/verify-app` before committing. **Do not commit if any tests are failing.**
+
+The test suite uses supertest and covers all API endpoints, so a passing run confirms the full application is working correctly.
