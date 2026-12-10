@@ -127,6 +127,12 @@ Test files are named `tests/<resource>.test.js`; Jest's `testMatch` only picks u
 
 Each test file sets `process.env.NODE_ENV = 'test'` **before** requiring the app, so the connection opens `:memory:`. It then calls `createSchema(db)` from `src/db/schema.js` in `beforeAll` and deletes all rows in `beforeEach`, child tables first to satisfy foreign keys. Tests seed rows by writing to `db` directly as well as through the API. Authenticated deletes send `x-api-key: dev-key`.
 
+## Active plugins
+
+The `my-standards` plugin is active. Its conventions apply to all code in this project.
+
+- **`my-standards:api-endpoints`** — use this skill when adding any new route. It defines the required file structure, naming, error handling, response envelope, and pre-commit checklist.
+
 ## Verification
 
 After completing any significant change, run `/verify-app` before committing. **Do not commit if any tests are failing.**
